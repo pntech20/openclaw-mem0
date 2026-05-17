@@ -2607,7 +2607,8 @@ function getUpdateMemoryMessages(retrievedOldMemory, newRetrievedFacts) {
 }
 function removeCodeBlocks(text) {
   if (typeof text !== "string") return String(text ?? "");
-  return text.replace(/```[^`]*```/g, "");
+  const cleaned = text.replace(/```[\w-]*\s*\r?\n?([\s\S]*?)```/g, "$1").trim();
+  return cleaned || text;
 }
 
 // src/oss/src/graphs/tools.ts

@@ -15,6 +15,9 @@
     "mem0",
     "long-term-memory"
   ],
+  "scripts": {
+    "test": "node --test"
+  },
   "files": [
     "index.ts",
     "vendor/",
